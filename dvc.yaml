@@ -1,0 +1,16 @@
+stages:
+  unzip_data:
+    cmd: python src/data/unzip_titanic.py
+    deps:
+    - data/raw/titanic.zip
+    - src/data/unzip_titanic.py
+    outs:
+    - data/raw/titanic.csv
+  preprocess:
+    cmd: python src/data/preprocess_spark.py data/raw/titanic.csv 
+      data/processed/titanic_processed.parquet
+    deps:
+    - data/raw/titanic.csv
+    - src/data/preprocess_spark.py
+    outs:
+    - data/processed/titanic_processed.parquet
