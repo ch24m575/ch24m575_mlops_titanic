@@ -1,0 +1,21 @@
+preprocess:
+  features:
+    - PassengerId
+    - Pclass
+    - Name
+    - Sex
+    - Age
+    - SibSp
+    - Parch
+    - Ticket
+    - Fare
+    - Cabin
+    - Embarked
+  target:
+    - Survived
+
+train:
+  model_name: "titanic_classifier"
+  random_forest:
+    num_trees: 10
+    max_depth: 5
